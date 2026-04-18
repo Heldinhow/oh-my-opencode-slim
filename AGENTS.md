@@ -235,6 +235,58 @@ OpenCode has a built-in `/review` command that automatically performs comprehens
 
 **Note:** The `/review` command found issues in our PR #127 (duplicate code, redundant abort calls) that neither linter nor tests caught. Always use it before pushing!
 
+## Planner Agent (SDD)
+
+The `planner` is a specialized agent for Spec-Driven Development (SDD) planning.
+
+### When to Use
+
+- Complex features requiring formal planning
+- Need structured artifacts (constitution, spec, plan, tasks) before implementation
+- User asks to "plan" something
+- Want to document user stories and requirements
+
+### How It Works
+
+The planner produces 4 artifacts written to `.omc/plans/<session_id>/`:
+
+1. **constitution.md** - 3-5 governing principles
+2. **spec.md** - User stories, requirements, acceptance criteria
+3. **plan.md** - Technical implementation plan
+4. **tasks.md** - Phase-based task breakdown with [[P]]/[[S]] markers
+
+### Invocation
+
+```
+/plan [feature description]
+```
+
+Or via orchestrator delegation:
+```
+background_task(agent: "planner", prompt: "...", description: "Plan feature X")
+```
+
+### Configuration
+
+```jsonc
+{
+  "agents": {
+    "planner": {
+      "model": "openai/gpt-5.4",  // default
+      "enabled": true              // default (always enabled)
+    }
+  }
+}
+```
+
+### Delegation
+
+The planner can delegate to:
+- `@explorer` - for codebase research
+- `@librarian` - for external documentation
+
+The planner does NOT write production code - only planning artifacts.
+
 ## Common Patterns
 
 - This is an OpenCode plugin - most functionality lives in `src/`

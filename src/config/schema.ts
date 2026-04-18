@@ -8,6 +8,7 @@ const FALLBACK_AGENT_NAMES = [
   'explorer',
   'librarian',
   'fixer',
+  'planner',
 ] as const;
 
 const MANUAL_AGENT_NAMES = [
@@ -17,6 +18,7 @@ const MANUAL_AGENT_NAMES = [
   'explorer',
   'librarian',
   'fixer',
+  'planner',
 ] as const;
 
 export const ProviderModelIdSchema = z
@@ -56,6 +58,7 @@ export const ManualPlanSchema = z
     explorer: ManualAgentPlanSchema,
     librarian: ManualAgentPlanSchema,
     fixer: ManualAgentPlanSchema,
+    planner: ManualAgentPlanSchema,
   })
   .strict();
 
@@ -73,6 +76,7 @@ const FallbackChainsSchema = z
     explorer: AgentModelChainSchema.optional(),
     librarian: AgentModelChainSchema.optional(),
     fixer: AgentModelChainSchema.optional(),
+    planner: AgentModelChainSchema.optional(),
   })
   .catchall(AgentModelChainSchema);
 

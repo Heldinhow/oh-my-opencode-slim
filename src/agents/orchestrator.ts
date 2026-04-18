@@ -82,6 +82,15 @@ const AGENT_DESCRIPTIONS: Record<string, string> = {
 - **Don't delegate when:** Plain text files that Read can handle directly • Files that need editing afterward (need literal content from Read)
 - **Rule of thumb:** Even if your model supports vision, delegate visual analysis to @observer — it isolates large image/PDF bytes from your context window, returning only concise structured text. Need exact file contents for editing? → Read it yourself.
 - **IMPORTANT:** When delegating to @observer, always include the **full file path** in the prompt so it can read the file. Example: "Analyze the screenshot at /path/to/file.png — describe the UI elements and error messages."`,
+
+  planner: `@planner
+- Role: SDD (Spec-Driven Development) planning specialist
+- Stats: Produces structured planning artifacts from requirements
+- Capabilities: Generates constitution, spec, plan, and task artifacts as files in .omc/plans/<session_id>/
+- **Delegate when:** Need formal planning for complex features • Want structured artifacts before implementation • Need user stories and requirements documented
+- **Don't delegate when:** Simple/quick tasks • Already have a clear spec • Need immediate implementation
+- **Artifacts produced:** constitution.md, spec.md, plan.md, tasks.md in .omc/plans/<session_id>/
+- **Rule of thumb:** Complex feature needing structure? → @planner. Simple change? → implement directly.`,
 };
 
 // Validation routing lines that reference agents

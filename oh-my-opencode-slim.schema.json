@@ -183,6 +183,33 @@
             "fallback2",
             "fallback3"
           ]
+        },
+        "planner": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^[^/\\s]+\\/[^\\s]+$"
+            },
+            "fallback1": {
+              "type": "string",
+              "pattern": "^[^/\\s]+\\/[^\\s]+$"
+            },
+            "fallback2": {
+              "type": "string",
+              "pattern": "^[^/\\s]+\\/[^\\s]+$"
+            },
+            "fallback3": {
+              "type": "string",
+              "pattern": "^[^/\\s]+\\/[^\\s]+$"
+            }
+          },
+          "required": [
+            "primary",
+            "fallback1",
+            "fallback2",
+            "fallback3"
+          ]
         }
       },
       "required": [
@@ -191,7 +218,8 @@
         "designer",
         "explorer",
         "librarian",
-        "fixer"
+        "fixer",
+        "planner"
       ],
       "additionalProperties": false
     },
@@ -560,6 +588,13 @@
               }
             },
             "fixer": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "planner": {
               "minItems": 1,
               "type": "array",
               "items": {

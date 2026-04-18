@@ -152,3 +152,42 @@ Notes:
 - `@` prefixes and surrounding whitespace are normalized automatically
 - Display names must be unique
 - Display names cannot conflict with internal agent names like `oracle` or `explorer`
+
+---
+
+## Planner Agent
+
+The planner is a Spec-Driven Development (SDD) planning specialist. It is **enabled by default**.
+
+```jsonc
+{
+  "agents": {
+    "planner": {
+      "model": "openai/gpt-5.4",
+      "temperature": 0.1
+    }
+  }
+}
+```
+
+**Options:**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `model` | `openai/gpt-5.4` | Model for planning |
+| `temperature` | `0.1` | Lower temperature for consistent planning |
+
+**Outputs:** The planner writes 4 files to `.omc/plans/<session_id>/`:
+- `constitution.md` - Governing principles
+- `spec.md` - Feature specification
+- `plan.md` - Implementation plan
+- `tasks.md` - Task breakdown
+
+**Delegation:** The planner can delegate to `@explorer` and `@librarian` for research. It cannot delegate to implementation agents like `@fixer`.
+
+To disable the planner:
+```jsonc
+{
+  "disabled_agents": ["planner"]
+}
+```
