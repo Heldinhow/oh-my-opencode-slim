@@ -34,6 +34,12 @@ export const CUSTOM_SKILLS: CustomSkill[] = [
     allowedAgents: ['orchestrator', 'explorer'],
     sourcePath: 'src/skills/cartography',
   },
+  {
+    name: 'plan',
+    description: 'Invoke SDD planner for formal spec-driven planning',
+    allowedAgents: ['orchestrator', 'planner'],
+    sourcePath: 'src/skills/plan',
+  },
 ];
 
 /**

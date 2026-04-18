@@ -18,6 +18,7 @@ export const DEFAULT_AGENT_MCPS: Record<AgentName, string[]> = {
   council: [],
   councillor: [],
   'council-master': [],
+  planner: ['websearch', 'context7', 'grep_app'],
 };
 
 /**

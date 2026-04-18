@@ -1583,6 +1583,7 @@ describe('BackgroundTaskManager', () => {
         'designer',
         'fixer',
         'council',
+        'planner',
       ]);
 
       // Fixer -> empty (leaf node)
@@ -1643,6 +1644,7 @@ describe('BackgroundTaskManager', () => {
         'designer',
         'fixer',
         'council',
+        'planner',
       ]);
     });
 
@@ -1672,6 +1674,7 @@ describe('BackgroundTaskManager', () => {
         'fixer',
         'observer',
         'council',
+        'planner',
       ]);
     });
   });

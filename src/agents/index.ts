@@ -22,6 +22,7 @@ import { createFixerAgent } from './fixer';
 import { createLibrarianAgent } from './librarian';
 import { createObserverAgent } from './observer';
 import { createOracleAgent } from './oracle';
+import { createPlannerAgent } from './planner';
 import { type AgentDefinition, createOrchestratorAgent } from './orchestrator';
 
 export type { AgentDefinition } from './orchestrator';
@@ -148,6 +149,7 @@ const SUBAGENT_FACTORIES: Record<SubagentName, AgentFactory> = {
   council: createCouncilAgent,
   councillor: createCouncillorAgent,
   'council-master': createCouncilMasterAgent,
+  planner: createPlannerAgent,
 };
 
 // Public API
